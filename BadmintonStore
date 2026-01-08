@@ -1,0 +1,329 @@
+import React, { useState } from 'react';
+import { ShoppingCart, Search, Menu, User, Heart, Star, Home, ChevronRight } from 'lucide-react';
+
+export default function BadmintonStore() {
+  const [currentPage, setCurrentPage] = useState('home');
+  const [cart, setCart] = useState(0);
+  const [favorites, setFavorites] = useState(new Set());
+
+  const categories = [
+    { id: 'rackets', name: 'Vợt Cầu Lông', icon: '🎾', color: 'from-blue-500 to-blue-600' },
+    { id: 'shoes', name: 'Giày Cầu Lông', icon: '👟', color: 'from-green-500 to-green-600' },
+    { id: 'apparel', name: 'Áo Quần Cầu Lông', icon: '👕', color: 'from-purple-500 to-purple-600' },
+    { id: 'accessories', name: 'Phụ Kiện Cầu Lông', icon: '🎒', color: 'from-orange-500 to-orange-600' },
+  ];
+
+  const products = {
+    rackets: [
+      { id: 1, name: 'Yonex Astrox 99 Pro', price: '4.500.000đ', image: 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=400', rating: 4.9, desc: 'Vợt tấn công, đầu nặng' },
+      { id: 2, name: 'Victor Thruster K9900', price: '3.800.000đ', image: 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=400', rating: 4.8, desc: 'Vợt cân bằng, linh hoạt' },
+      { id: 3, name: 'Lining N7II Light', price: '2.900.000đ', image: 'https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=400', rating: 4.7, desc: 'Vợt nhẹ, phòng thủ tốt' },
+      { id: 4, name: 'Yonex Nanoflare 800', price: '3.200.000đ', image: 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=400', rating: 4.6, desc: 'Vợt nhanh, xử lý tốt' },
+      { id: 5, name: 'Victor Jetspeed S12', price: '2.500.000đ', image: 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=400', rating: 4.8, desc: 'Vợt tốc độ cao' },
+      { id: 6, name: 'Yonex Voltric Z-Force II', price: '4.200.000đ', image: 'https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=400', rating: 4.9, desc: 'Vợt smash mạnh' },
+    ],
+    shoes: [
+      { id: 7, name: 'Yonex Power Cushion 65Z3', price: '2.800.000đ', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400', rating: 4.8, desc: 'Êm ái, chống sốc tốt' },
+      { id: 8, name: 'Victor A960', price: '2.200.000đ', image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400', rating: 4.7, desc: 'Bám sàn, bền chắc' },
+      { id: 9, name: 'Lining Saga Lite 3', price: '1.900.000đ', image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400', rating: 4.6, desc: 'Nhẹ, linh hoạt' },
+      { id: 10, name: 'Yonex Aerus 3', price: '3.200.000đ', image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400', rating: 4.9, desc: 'Siêu nhẹ, di chuyển nhanh' },
+      { id: 11, name: 'Victor SH-P9200', price: '2.500.000đ', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400', rating: 4.7, desc: 'Thoáng khí, ổn định' },
+      { id: 12, name: 'Lining Shadow 4', price: '2.100.000đ', image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400', rating: 4.5, desc: 'Linh hoạt, chống lật cổ chân' },
+    ],
+    apparel: [
+      { id: 13, name: 'Áo Yonex 20588EX', price: '450.000đ', image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400', rating: 4.7, desc: 'Thấm hút mồ hôi tốt' },
+      { id: 14, name: 'Quần Victor K-91200', price: '380.000đ', image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400', rating: 4.6, desc: 'Co giãn 4 chiều' },
+      { id: 15, name: 'Áo Lining AAYN011', price: '420.000đ', image: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=400', rating: 4.8, desc: 'Mát mẻ, thoáng khí' },
+      { id: 16, name: 'Set quần áo Yonex', price: '850.000đ', image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400', rating: 4.9, desc: 'Bộ thi đấu chính hãng' },
+      { id: 17, name: 'Áo Victor T-95000', price: '390.000đ', image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400', rating: 4.5, desc: 'Thiết kế thể thao' },
+      { id: 18, name: 'Quần Lining AAPM013', price: '360.000đ', image: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=400', rating: 4.6, desc: 'Thoải mái, bền màu' },
+    ],
+    accessories: [
+      { id: 19, name: 'Túi Yonex BAG92029EX', price: '1.200.000đ', image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400', rating: 4.8, desc: 'Chứa 6 vợt, nhiều ngăn' },
+      { id: 20, name: 'Căng vợt Victor', price: '50.000đ', image: 'https://images.unsplash.com/photo-1606166325683-7e92d1c7ecb8?w=400', rating: 4.7, desc: 'Dịch vụ căng vợt chuyên nghiệp' },
+      { id: 21, name: 'Quấn cán Yonex AC102', price: '80.000đ', image: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=400', rating: 4.6, desc: 'Grip tốt, bền' },
+      { id: 22, name: 'Hộp cầu Yonex AS40', price: '180.000đ', image: 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=400', rating: 4.9, desc: '12 quả, bền lâu' },
+      { id: 23, name: 'Balo Lining ABSN272', price: '890.000đ', image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400', rating: 4.7, desc: 'Đựng vợt, giày tiện lợi' },
+      { id: 24, name: 'Băng cổ tay Victor', price: '45.000đ', image: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=400', rating: 4.5, desc: 'Thấm mồ hôi, co giãn' },
+    ],
+  };
+
+  const toggleFavorite = (id) => {
+    const newFavorites = new Set(favorites);
+    if (newFavorites.has(id)) {
+      newFavorites.delete(id);
+    } else {
+      newFavorites.add(id);
+    }
+    setFavorites(newFavorites);
+  };
+
+  const addToCart = () => {
+    setCart(cart + 1);
+  };
+
+  const Header = () => (
+    <header className="bg-white shadow-md sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          <div className="flex items-center space-x-8">
+            <button className="lg:hidden">
+              <Menu className="w-6 h-6" />
+            </button>
+            <h1 
+              onClick={() => setCurrentPage('home')}
+              className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-green-600 bg-clip-text text-transparent cursor-pointer"
+            >
+              🏸 BADMINTON STORE
+            </h1>
+            <nav className="hidden lg:flex space-x-6">
+              <button 
+                onClick={() => setCurrentPage('home')}
+                className="text-gray-700 hover:text-blue-600 transition flex items-center"
+              >
+                <Home className="w-4 h-4 mr-1" />
+                Trang chủ
+              </button>
+              {categories.map(cat => (
+                <button 
+                  key={cat.id}
+                  onClick={() => setCurrentPage(cat.id)}
+                  className="text-gray-700 hover:text-blue-600 transition"
+                >
+                  {cat.name}
+                </button>
+              ))}
+            </nav>
+          </div>
+          <div className="flex items-center space-x-4">
+            <div className="hidden md:flex items-center bg-gray-100 rounded-full px-4 py-2">
+              <Search className="w-5 h-5 text-gray-500 mr-2" />
+              <input 
+                type="text" 
+                placeholder="Tìm kiếm sản phẩm..." 
+                className="bg-transparent outline-none w-64"
+              />
+            </div>
+            <button className="relative hover:scale-110 transition">
+              <Heart className="w-6 h-6 text-gray-700" />
+              {favorites.size > 0 && (
+                <span className="absolute -top-2 -right-2 bg-pink-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                  {favorites.size}
+                </span>
+              )}
+            </button>
+            <button className="relative hover:scale-110 transition">
+              <ShoppingCart className="w-6 h-6 text-gray-700" />
+              {cart > 0 && (
+                <span className="absolute -top-2 -right-2 bg-blue-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                  {cart}
+                </span>
+              )}
+            </button>
+            <button className="hover:scale-110 transition">
+              <User className="w-6 h-6 text-gray-700" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+
+  const HomePage = () => (
+    <div>
+      {/* Hero Banner */}
+      <div className="bg-gradient-to-r from-blue-600 to-green-600 text-white py-20 px-4">
+        <div className="max-w-7xl mx-auto text-center">
+          <h2 className="text-5xl font-bold mb-4">🏸 Chuyên Cầu Lông Chính Hãng</h2>
+          <p className="text-xl mb-8 opacity-90">Yonex - Victor - Lining | Giảm giá lên đến 30%</p>
+          <button className="bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:shadow-2xl hover:scale-105 transition transform">
+            Xem ngay
+          </button>
+        </div>
+      </div>
+
+      {/* Categories */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h3 className="text-3xl font-bold text-gray-800 mb-8 text-center">Danh Mục Sản Phẩm</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {categories.map((category) => (
+            <button
+              key={category.id}
+              onClick={() => setCurrentPage(category.id)}
+              className={`bg-gradient-to-br ${category.color} text-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2 group`}
+            >
+              <div className="text-6xl mb-4 group-hover:scale-110 transition">{category.icon}</div>
+              <h4 className="text-xl font-bold mb-2">{category.name}</h4>
+              <div className="flex items-center justify-center text-sm opacity-90">
+                Xem thêm <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-2 transition" />
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Featured Products */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 bg-gray-50">
+        <h3 className="text-3xl font-bold text-gray-800 mb-8 text-center">Sản Phẩm Nổi Bật</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[...products.rackets.slice(0, 2), ...products.shoes.slice(0, 2)].map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
+  const ProductCard = ({ product }) => (
+    <div className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2 group">
+      <div className="relative overflow-hidden">
+        <img 
+          src={product.image} 
+          alt={product.name}
+          className="w-full h-48 object-cover group-hover:scale-110 transition duration-500"
+        />
+        <button 
+          onClick={() => toggleFavorite(product.id)}
+          className="absolute top-4 right-4 bg-white p-2 rounded-full shadow-lg hover:scale-110 transition"
+        >
+          <Heart 
+            className={`w-5 h-5 ${favorites.has(product.id) ? 'fill-pink-500 text-pink-500' : 'text-gray-600'}`}
+          />
+        </button>
+        <span className="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+          Hot
+        </span>
+      </div>
+      <div className="p-4">
+        <h4 className="text-lg font-bold text-gray-800 mb-1">{product.name}</h4>
+        <p className="text-sm text-gray-600 mb-2">{product.desc}</p>
+        <div className="flex items-center mb-3">
+          {[...Array(5)].map((_, i) => (
+            <Star 
+              key={i}
+              className={`w-4 h-4 ${i < Math.floor(product.rating) ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}`}
+            />
+          ))}
+          <span className="ml-2 text-sm text-gray-600">({product.rating})</span>
+        </div>
+        <div className="flex items-center justify-between">
+          <span className="text-xl font-bold text-blue-600">{product.price}</span>
+          <button 
+            onClick={addToCart}
+            className="bg-gradient-to-r from-blue-600 to-green-600 text-white px-4 py-2 rounded-full text-sm font-semibold hover:shadow-lg hover:scale-105 transition transform"
+          >
+            Thêm vào giỏ
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  const CategoryPage = ({ categoryId }) => {
+    const category = categories.find(c => c.id === categoryId);
+    const categoryProducts = products[categoryId];
+
+    return (
+      <div className="min-h-screen bg-gray-50">
+        {/* Breadcrumb */}
+        <div className="bg-white py-4 shadow-sm">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center text-sm text-gray-600">
+              <button onClick={() => setCurrentPage('home')} className="hover:text-blue-600">
+                Trang chủ
+              </button>
+              <ChevronRight className="w-4 h-4 mx-2" />
+              <span className="text-blue-600 font-semibold">{category.name}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Category Header */}
+        <div className={`bg-gradient-to-r ${category.color} text-white py-12 px-4`}>
+          <div className="max-w-7xl mx-auto text-center">
+            <div className="text-6xl mb-4">{category.icon}</div>
+            <h2 className="text-4xl font-bold mb-2">{category.name}</h2>
+            <p className="text-lg opacity-90">Chất lượng cao - Giá tốt nhất thị trường</p>
+          </div>
+        </div>
+
+        {/* Products */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="flex items-center justify-between mb-8">
+            <h3 className="text-2xl font-bold text-gray-800">
+              {categoryProducts.length} sản phẩm
+            </h3>
+            <select className="border border-gray-300 rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-blue-500">
+              <option>Mới nhất</option>
+              <option>Giá thấp đến cao</option>
+              <option>Giá cao đến thấp</option>
+              <option>Bán chạy nhất</option>
+            </select>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {categoryProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const Footer = () => (
+    <footer className="bg-gray-900 text-white mt-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <h5 className="text-xl font-bold mb-4">🏸 BADMINTON STORE</h5>
+            <p className="text-gray-400">Chuyên cung cấp dụng cụ cầu lông chính hãng</p>
+          </div>
+          <div>
+            <h6 className="font-semibold mb-4">Danh mục</h6>
+            <ul className="space-y-2 text-gray-400">
+              {categories.map(cat => (
+                <li key={cat.id}>
+                  <button onClick={() => setCurrentPage(cat.id)} className="hover:text-white transition">
+                    {cat.name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h6 className="font-semibold mb-4">Hỗ trợ</h6>
+            <ul className="space-y-2 text-gray-400">
+              <li><a href="#" className="hover:text-white transition">Chính sách đổi trả</a></li>
+              <li><a href="#" className="hover:text-white transition">Hướng dẫn mua hàng</a></li>
+              <li><a href="#" className="hover:text-white transition">Bảo hành sản phẩm</a></li>
+            </ul>
+          </div>
+          <div>
+            <h6 className="font-semibold mb-4">Liên hệ</h6>
+            <ul className="space-y-2 text-gray-400">
+              <li>📧 support@badminton.vn</li>
+              <li>📞 Hotline: 1900 xxxx</li>
+              <li>📍 Đà Nẵng, Việt Nam</li>
+            </ul>
+          </div>
+        </div>
+        <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+          <p>&copy; 2025 Badminton Store. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  );
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50">
+      <Header />
+      {currentPage === 'home' ? (
+        <HomePage />
+      ) : (
+        <CategoryPage categoryId={currentPage} />
+      )}
+      <Footer />
+    </div>
+  );
+}
